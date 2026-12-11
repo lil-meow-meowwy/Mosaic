@@ -22,4 +22,46 @@
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_placeholder">Settings will live here.</string>
+
+    <!-- Item actions -->
+    <string name="action_add_item">Add item</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_clear">Clear</string>
+    <string name="item_deleted">Deleted “%1$s”</string>
+    <string name="item_menu_more">More actions</string>
+    <string name="item_menu_mark_as">Mark as %1$s</string>
+
+    <!-- Status -->
+    <string name="status_planned">Planned</string>
+    <string name="status_in_progress">In progress</string>
+    <string name="status_finished">Finished</string>
+    <string name="status_dropped">Dropped</string>
+
+    <!-- Add / edit form -->
+    <string name="form_title_add">Add item</string>
+    <string name="form_title_edit">Edit item</string>
+    <string name="form_field_title">Title</string>
+    <string name="form_error_title">Title is required</string>
+    <string name="form_field_status">Status</string>
+    <string name="form_field_rating">Rating</string>
+    <string name="form_rating_none">Not rated</string>
+    <string name="form_rating_value">%1$s / 5</string>
+    <string name="form_field_notes">Notes</string>
+    <string name="form_error_number">Enter a number, e.g. 12.5</string>
+    <string name="form_save_failed">Couldn\'t save. Please try again.</string>
+    <string name="form_not_found">This item no longer exists.</string>
+
+    <!-- Type-specific fields -->
+    <string name="field_platform">Platform</string>
+    <string name="field_hours_played">Hours played</string>
+    <string name="hours_format">%1$s h</string>
+
+    <!-- Detail -->
+    <string name="detail_title">Details</string>
+    <string name="detail_added">Added %1$s</string>
+    <string name="detail_updated">Updated %1$s</string>
+    <string name="detail_no_notes">No notes</string>
 </resources>
