@@ -21,10 +21,7 @@ import com.Lumiam.mosaic.domain.Tab
 import com.Lumiam.mosaic.domain.TabType
 import com.Lumiam.mosaic.ui.home.tabIcon
 
-/**
- * Placeholder for one tab's content. Always shows the empty state for now; the item list replaces
- * it in `feature/items-games` and the other item branches.
- */
+/** The empty state of a tab: icon and message by tab type. Shown when a tab has no items. */
 @Composable
 fun TabScreen(tab: Tab, modifier: Modifier = Modifier) {
     Column(
