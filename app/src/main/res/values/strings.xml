@@ -1,3 +1,25 @@
 <resources>
     <string name="app_name">Mosaic</string>
+
+    <!-- Navigation -->
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="tabs_more">More</string>
+    <string name="tabs_more_sheet_title">More tabs</string>
+
+    <!-- Home states -->
+    <string name="no_tabs_title">No tabs yet</string>
+    <string name="no_tabs_body">Tabs will show up here once you create one.</string>
+
+    <!-- Empty states, one per built-in tab type -->
+    <string name="empty_games">No games yet</string>
+    <string name="empty_movies_series">No movies or series yet</string>
+    <string name="empty_books">No books yet</string>
+    <string name="empty_recipes">No recipes yet</string>
+    <string name="empty_generic">Nothing here yet</string>
+    <string name="empty_hint">Things you add will appear here.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_placeholder">Settings will live here.</string>
 </resources>
