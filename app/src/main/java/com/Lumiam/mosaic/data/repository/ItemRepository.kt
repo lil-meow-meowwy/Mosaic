@@ -1,5 +1,6 @@
 package com.Lumiam.mosaic.data.repository
 
+import android.database.sqlite.SQLiteConstraintException
 import com.Lumiam.mosaic.data.local.dao.FolderDao
 import com.Lumiam.mosaic.data.local.dao.ItemDao
 import com.Lumiam.mosaic.data.local.entity.ItemFolderCrossRef
@@ -89,7 +90,28 @@ class ItemRepository(
     suspend fun removeFromFolder(itemId: String, folderId: String) =
         itemDao.removeFolderLink(itemId, folderId)
 
+    /** Changes only the status (and bumps `updatedAt`). */
+    suspend fun setStatus(id: String, status: ItemStatus) {
+        val item = getItem(id) ?: return
+        update(item.copy(status = status))
+    }
+
     suspend fun delete(id: String) = itemDao.deleteById(id)
+
+    /**
+     * Puts back an item that was deleted (undo): same id, timestamps and extras. Folder links are
+     * restored only for folders that still exist in the item's tab. Returns false when it cannot be
+     * restored (its tab is gone, or an item with that id already exists).
+     */
+    suspend fun restore(item: Item): Boolean {
+        val folderIds = item.folderIds.filter { folderDao.getById(it)?.tabId == item.tabId }.toSet()
+        return try {
+            itemDao.insertWithFolders(item.toEntity(), folderIds)
+            true
+        } catch (_: SQLiteConstraintException) {
+            false
+        }
+    }
 
     private suspend fun validate(item: Item) {
         require(item.title.isNotBlank()) { "Title must not be blank" }

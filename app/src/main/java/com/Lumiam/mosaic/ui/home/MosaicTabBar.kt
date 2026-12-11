@@ -1,6 +1,5 @@
 package com.Lumiam.mosaic.ui.home
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -70,15 +69,15 @@ fun MosaicTabBar(
             )
             model.overflow.forEach { tab ->
                 ListItem(
-                    headlineContent = { Text(tab.name) },
+                    onClick = {
+                        showMore = false
+                        onSelect(tab.id)
+                    },
+                    modifier = Modifier.testTag(TabBarTags.tab(tab.id)),
                     leadingContent = { Icon(tabIcon(tab.iconKey), contentDescription = null) },
-                    modifier = Modifier
-                        .testTag(TabBarTags.tab(tab.id))
-                        .clickable {
-                            showMore = false
-                            onSelect(tab.id)
-                        },
-                )
+                ) {
+                    Text(tab.name)
+                }
             }
             Spacer(Modifier.navigationBarsPadding().padding(bottom = 16.dp))
         }

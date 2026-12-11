@@ -2,12 +2,15 @@ package com.Lumiam.mosaic.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.Lumiam.mosaic.domain.Item
 import com.Lumiam.mosaic.domain.Tab
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 sealed interface HomeUiState {
     /** The database has not delivered the tab list yet. */
@@ -19,11 +22,20 @@ sealed interface HomeUiState {
     data class Ready(val tabs: List<Tab>) : HomeUiState
 }
 
-class HomeViewModel(tabs: Flow<List<Tab>>) : ViewModel() {
+class HomeViewModel(
+    tabs: Flow<List<Tab>>,
+    /** Items deleted anywhere in the app; each one is offered for undo via a snackbar. */
+    val deletedItems: Flow<Item> = emptyFlow(),
+    private val restoreItem: suspend (Item) -> Unit = {},
+) : ViewModel() {
 
     val uiState: StateFlow<HomeUiState> = tabs
         .map { list -> if (list.isEmpty()) HomeUiState.NoTabs else HomeUiState.Ready(list) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState.Loading)
+
+    fun undoDelete(item: Item) {
+        viewModelScope.launch { restoreItem(item) }
+    }
 }
 
 /** Which tabs get their own bar item and which are tucked behind "More". */
